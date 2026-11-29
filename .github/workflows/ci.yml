@@ -61,7 +61,7 @@ jobs:
       - uses: actions/setup-dotnet@v5
         with:
           global-json-file: global.json
-      - run: dotnet publish Motely.CLI -c Release -r linux-x64 -o out/motely -p:MotelyDuckDb=false
+      - run: dotnet publish Motely.CLI -c Release -r linux-x64 -o out/motely -p:PublishAot=true -p:MotelyDuckDb=false
       - run: out/motely/Motely.CLI --jaml legendary-perkeo --seeds ALEEB,PIROCKS --quiet
       - uses: actions/upload-artifact@v5
         with:

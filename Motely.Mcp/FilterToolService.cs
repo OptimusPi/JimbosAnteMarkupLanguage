@@ -35,8 +35,8 @@ internal static class FilterToolService
             if (McpPathResolver.IsOutsideAllowed(text))
             {
                 error =
-                    $"Error: filter path '{text}' is outside the allowed search areas: "
-                    + $"{McpPathResolver.DescribeAllowedRoots()}.";
+                    $"Error: filter path '{text}' is outside allowed search areas ({McpPathResolver.DescribeAllowedRoots()}). "
+                    + "Use a filter name from Filters/, paste JAML text, or move the file into an allowed area.";
                 return false;
             }
 
@@ -51,9 +51,11 @@ internal static class FilterToolService
                 string expected = hasFilterExtension
                     ? $"'{text}'"
                     : $"a filter named '{text}' in Filters/ ({string.Join(", ", FilterExtensions)})";
+                string available = DescribeAvailableFilters();
                 error =
                     $"Error: no filter file found for {expected}. "
-                    + "Name one in Filters/ (e.g. \"longCola\") or paste the JAML text.";
+                    + "Name one in Filters/ (e.g. \"longCola\"), give a .jaml/.yaml path, or paste the JAML text."
+                    + (available.Length > 0 ? $" Available filters: {available}." : "");
                 return false;
             }
         }
@@ -102,5 +104,36 @@ internal static class FilterToolService
 
         path = string.Empty;
         return false;
+    }
+
+    private static string DescribeAvailableFilters()
+    {
+        try
+        {
+            var names = new SortedSet<string>(StringComparer.OrdinalIgnoreCase);
+            foreach (string root in McpPathResolver.AllowedRoots())
+            {
+                string dir = Path.Combine(root, "Filters");
+                if (!Directory.Exists(dir))
+                    continue;
+                foreach (string file in Directory.EnumerateFiles(dir))
+                {
+                    string ext = Path.GetExtension(file);
+                    if (FilterExtensions.Any(e => e.Equals(ext, StringComparison.OrdinalIgnoreCase)))
+                        names.Add(Path.GetFileNameWithoutExtension(file));
+                }
+            }
+
+            const int max = 20;
+            if (names.Count == 0)
+                return string.Empty;
+            var list = names.Take(max).ToArray();
+            string text = string.Join(", ", list);
+            return names.Count > max ? $"{text}, ... (+{names.Count - max} more)" : text;
+        }
+        catch
+        {
+            return string.Empty;
+        }
     }
 }

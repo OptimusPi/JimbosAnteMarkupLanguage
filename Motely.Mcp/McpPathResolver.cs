@@ -51,6 +51,8 @@ internal static class McpPathResolver
     public static string DescribeAllowedRoots() =>
         string.Join(", ", Roots().Select(root => $"'{root}'"));
 
+    internal static IEnumerable<string> AllowedRoots() => Roots();
+
     private static IEnumerable<string> Roots()
     {
         string current = Path.GetFullPath(Directory.GetCurrentDirectory());

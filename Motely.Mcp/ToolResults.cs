@@ -4,8 +4,8 @@ using ModelContextProtocol.Protocol;
 namespace Motely.Mcp;
 
 /// <summary>
-/// One shape for every tool: short human text plus structured JSON. Errors are text-only, start
-/// with "Error:", and set isError so a client can branch without parsing the message.
+/// One shape for every tool: short human text plus structured JSON. Errors set isError and
+/// include structured { ok:false, error } so bots can branch without parsing text.
 /// </summary>
 internal static class ToolResults
 {
@@ -16,9 +16,16 @@ internal static class ToolResults
         IsError = false,
     };
 
-    public static CallToolResult Error(string text) => new()
+    public static CallToolResult Error(string text)
     {
-        Content = [new TextContentBlock { Text = text }],
-        IsError = true,
-    };
+        string message = text.StartsWith("Error: ", StringComparison.Ordinal)
+            ? text["Error: ".Length..]
+            : text;
+        return new CallToolResult
+        {
+            Content = [new TextContentBlock { Text = text }],
+            StructuredContent = JsonSerializer.SerializeToElement(new { ok = false, error = message }),
+            IsError = true,
+        };
+    }
 }

@@ -22,8 +22,8 @@ internal static class SeedListService
         if (McpPathResolver.IsOutsideAllowed(trimmed))
         {
             error =
-                $"Error: seed path '{trimmed}' is outside the allowed search areas: "
-                + $"{McpPathResolver.DescribeAllowedRoots()}.";
+                $"Error: seed path '{trimmed}' is outside allowed search areas ({McpPathResolver.DescribeAllowedRoots()}). "
+                + "Pass a comma-separated seed list, or move the file into an allowed area.";
             return false;
         }
 

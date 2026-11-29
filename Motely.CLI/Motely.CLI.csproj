@@ -12,11 +12,13 @@
 
   <PropertyGroup>
     <OutputType>Exe</OutputType>
-    <TargetFramework>net10.0</TargetFramework>
+    <TargetFramework>net11.0</TargetFramework>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
-    <PublishAot>true</PublishAot>
+    <!-- AOT publish is opt-in (ILC is slow). Desktop JIT build/run/publish keeps DuckDB.
+         AOT release: dotnet publish Motely.CLI -c Release -r win-x64 -p:PublishAot=true -p:MotelyDuckDb=false -->
+    <PublishAot Condition="'$(PublishAot)' == ''">false</PublishAot>
     <!-- An executable's setting (it lands in the runtimeconfig / AOT feature switch); on the
          library it did nothing. Without it a Linux NativeAOT binary needs libicu at startup. -->
     <InvariantGlobalization>true</InvariantGlobalization>
@@ -38,8 +40,10 @@
          TreatWarningsAsErrors. -->
     <TrimmerSingleWarn>false</TrimmerSingleWarn>
     <!-- DuckDB.NET is a desktop-only dependency and is not trim/AOT-clean (IL2046/IL2067/IL2070/
-         IL2075/IL2093/IL3050). The AOT gate publishes with -p:MotelyDuckDb=false, which leaves it
-         out; a JIT build (dotnet run) keeps Parquet/DuckDB/SQLite seeds and Parquet/DuckDB output. -->
+         IL2075/IL2093/IL3050). Keep it for JIT desktop builds/runs, but default it off for AOT
+         publish so browser/WASM-adjacent and AOT release builds stay clean. Override explicitly with
+         -p:MotelyDuckDb=true/false. -->
+    <MotelyDuckDb Condition="'$(MotelyDuckDb)' == '' and '$(PublishAot)' == 'true'">false</MotelyDuckDb>
     <MotelyDuckDb Condition="'$(MotelyDuckDb)' == ''">true</MotelyDuckDb>
     <DefineConstants Condition="'$(MotelyDuckDb)' == 'true'">$(DefineConstants);MOTELY_DUCKDB</DefineConstants>
   </PropertyGroup>

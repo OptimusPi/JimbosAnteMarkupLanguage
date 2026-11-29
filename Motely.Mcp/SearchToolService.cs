@@ -71,7 +71,7 @@ internal static class SearchToolService
                     "remove seeds/keyword/randomCount, or change mode to match the selector you passed.",
                 ("seeds", _) => "mode \"seeds\" searches exactly the seeds you list — pass seeds \"A1B2C3D4,E5F6G7H8\".",
                 ("keyword", _) => "mode \"keyword\" searches seeds containing a word — pass keyword \"COLA\".",
-                _ => "mode \"random\" tries random seeds — pass randomCount (integer ≥ 1), e.g. 1000.",
+                _ => "mode \"random\" tries random seeds — pass randomCount (integer >= 1), e.g. 1000.",
             };
             return ToolResults.Error($"Error: {hint}");
         }
@@ -83,9 +83,9 @@ internal static class SearchToolService
             );
 
         if (randomCount is < 1)
-            return ToolResults.Error("Error: randomCount must be an integer ≥ 1 — how many random seeds to try.");
+            return ToolResults.Error("Error: randomCount must be an integer >= 1 — how many random seeds to try.");
         if (collect < 1 || collect > MaxCollect)
-            return ToolResults.Error($"Error: collect must be an integer between 1 and {MaxCollect}.");
+            return ToolResults.Error($"Error: collect must be an integer >= 1 and {MaxCollect}.");
 
         string[]? listedSeeds = null;
         string? normalizedKeyword = null;

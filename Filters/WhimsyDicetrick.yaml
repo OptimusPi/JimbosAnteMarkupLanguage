@@ -12,11 +12,13 @@ stake: White
 
 must:
   - smallBlindTag: NegativeTag
-    antes: [2, 3, 4, 5, 6]
+    antes: [2, 3, 4, 5, 6,7,8]
   - legendaryJoker: Perkeo
-    antes: [1, 2, 3, 4, 5, 6]
+    antes: [1, 2, 3, 4,5,6]
   - joker: Showman
-    antes: [1, 2, 3, 4]
+    antes: [1, 2, 3]
+  - joker: LuckyCat
+    antes: [1, 2, 3]
 should:
   # The 100 point Negative Oops! All 6s trick: Negative tag and Oops in the same ante
   - score: 100
@@ -39,6 +41,36 @@ should:
         sources:
           shopItems: [2, 3, 4, 5]
 
+  - score: 100
+    label: NegOops3
+    and:
+      - smallBlindTag: NegativeTag
+        ante: 4
+      - joker: OopsAll6s
+        ante: 4
+        sources:
+          shopItems: [2, 3, 4, 5,6,7]
+
+  - score: 100
+    label: NegOops3
+    and:
+      - smallBlindTag: NegativeTag
+        ante: 5
+      - joker: OopsAll6s
+        ante: 5
+        sources:
+          shopItems: [2, 3, 4, 5,6,7]
+  - score: 100
+    label: NegOops3
+    and:
+      - smallBlindTag: NegativeTag
+        ante: 6
+      - joker: OopsAll6s
+        ante: 6
+        sources:
+          shopItems: [2, 3, 4, 5,6,7,8]
+
+
   # Spill over: save the Negative tag and use it on the next ante's Oops
   - score: 100
     label: Spill2to3
@@ -60,6 +92,37 @@ should:
         sources:
           shopItems: [0, 1, 2, 3]
 
+  - score: 100
+    label: Spill3to4
+    and:
+      - tag: NegativeTag
+        ante: 4
+      - joker: OopsAll6s
+        ante: 5
+        sources:
+          shopItems: [0, 1, 2, 3]
+
+  - score: 100
+    label: Spill3to4
+    and:
+      - tag: NegativeTag
+        ante: 5
+      - joker: OopsAll6s
+        ante: 6
+        sources:
+          shopItems: [0, 1, 2, 3]
+
+
+  - score: 100
+    label: Spill3to4
+    and:
+      - tag: NegativeTag
+        ante: 6
+      - joker: OopsAll6s
+        ante: 7
+        sources:
+          shopItems: [0, 1, 2, 3]
+
   # Every Negative Oops! All 6s, wherever it turns up
   - uncommonJoker: OopsAll6s
     edition: Negative
@@ -67,20 +130,20 @@ should:
     sources:
       shopItems: [0, 1, 2, 3, 4, 5, 6, 7, 8]
       boosterPacks: [0, 1, 2, 3, 4, 5]
-    score: 100
+    score: 99
     label: NegativeOops
 
   # Every other Oops! All 6s
   - uncommonJoker: OopsAll6s
     antes: [1, 2, 3, 4, 5, 6, 7, 8]
     sources:
-      shopItems: [0, 1, 2, 3, 4, 5, 6, 7, 8]
+      shopItems: [0, 1, 2, 3, 4, 5, 6, 7, 8,9,10,11,12,13,14,15]
       boosterPacks: [0, 1, 2, 3, 4, 5]
     score: 10
     label: OopsAll6s
 
   - spectralCard: Ankh
-    antes: [1, 2, 3, 4]
+    antes: [1, 2]
     score: 10
     max: 1
     label: EarlyAnkh
@@ -2676,3 +2739,721 @@ seeds:
   - W4O2POWT
   - 93XD21LU
   - 5265DPLU
+  - 1CAT44CM
+  - XLUCKC63
+  - 1BWJACAT
+  - 1CATIHOI
+  - 5LUCKYS4
+  - 95WJLUCK
+  - SAALUCKH
+  - SXDLUCKO
+  - 23PCATRD
+  - 2CAT4X58
+  - 2D7TYCAT
+  - 2D5JCATL
+  - 2GECAT2N
+  - 2GB2FCAT
+  - 5US2LUCK
+  - 12CATRSM
+  - 14CBRCAT
+  - 2CCATM56
+  - 1LUCKWKE
+  - LUCK2DVN
+  - 5F2VLUCK
+  - 1C7TJCAT
+  - CAT1CI4G
+  - CAT1DWVW
+  - 1E8ECCAT
+  - 1CATIKHT
+  - 1KWKGCAT
+  - 1KCATWX9
+  - CAT1M2JF
+  - 1VCAT362
+  - 1XSEMCAT
+  - 1ZD9CATG
+  - 1Z6PCATW
+  - 28WCATTK
+  - 2BCATT1S
+  - 2CATFVT7
+  - 2I8M4CAT
+  - LUCK15OS
+  - 4ILUCKQ2
+  - 2LUCKGMR
+  - 38ULUCKT
+  - 3MRLUCK3
+  - 2LUCK74E
+  - 278LUCKP
+  - 1LUCKX1P
+  - 1LUCKBAP
+  - 1RDLUCKB
+  - 1LUCKCQ1
+  - 54ZLUCKW
+  - 5CJLUCKM
+  - 6MEELUCK
+  - 65LUCKF4
+  - LUCK6CD3
+  - 6LUCKOMB
+  - 9FILUCKS
+  - 8YLUCKMG
+  - LUCK9TWJ
+  - LUCK9QQH
+  - BLUCK4YQ
+  - BCLTLUCK
+  - C7LUCKF2
+  - DFGLUCK7
+  - D3JLUCKL
+  - DLUCKCDK
+  - BLLUCKYD
+  - LUCKEP3C
+  - FHELUCK4
+  - FVLUCK8N
+  - FK2DLUCK
+  - FLUCKEFX
+  - E7LUCKYP
+  - H9VLUCK6
+  - LUCKHM3Y
+  - HH7PLUCK
+  - HWDWLUCK
+  - HXOLUCKG
+  - ILUCKH1X
+  - IBQOLUCK
+  - LUCKI6ZR
+  - LUCKIY2A
+  - K25HLUCK
+  - KFHILUCK
+  - LUCKK4WB
+  - KW52LUCK
+  - MLUCK3L3
+  - LS3LUCK9
+  - LSLUCK4X
+  - N1PLUCK3
+  - LS86LUCK
+  - MCLUCKLJ
+  - MQVILUCK
+  - MRLUCKJR
+  - NPZLUCKD
+  - NJXLUCKO
+  - LUCKOXCU
+  - LUCKQ894
+  - LUCKPVGH
+  - Q4LUCKP9
+  - QI1LUCKK
+  - QLUCKJXK
+  - SLUCK2TV
+  - SBLUCKMV
+  - SEWLUCKR
+  - TWLUCK7N
+  - LUCKTWJK
+  - LUCKWWSU
+  - X9Y4LUCK
+  - 11MCATRB
+  - CAT12IUM
+  - 1CAT2A8C
+  - 1CAT2BI2
+  - 13LSCATM
+  - 14EZMCAT
+  - 14MECATU
+  - CAT14QWK
+  - 14I6ECAT
+  - 14YO8CAT
+  - 16D4XCAT
+  - CAT15NG6
+  - 16GZHCAT
+  - 1CAT8QCB
+  - 17CATZFH
+  - CAT186GO
+  - CAT19DQE
+  - 19CAT5PP
+  - 1CAT95VE
+  - 19MCAT32
+  - 1A3JCATT
+  - 1BIQ7CAT
+  - 1CATCORX
+  - CAT1DLDG
+  - 1ECAT9BN
+  - 1F72CAT2
+  - 1ERKCAT5
+  - 1EXCATPU
+  - CAT1FANX
+  - CAT1GCP5
+  - 1CATFI3W
+  - 1GUCATMM
+  - CAT1GV9Q
+  - CAT1H1B5
+  - 1CATGGHJ
+  - 1HCATDK3
+  - 1GZUCATS
+  - 1HCATB8R
+  - 1I1CATXN
+  - 1IPCATIG
+  - 1IRCATNG
+  - CAT1IN4I
+  - 1CATIXT5
+  - 1J57HCAT
+  - 1JNDCATG
+  - 1KDZCATG
+  - 1KCAT6O7
+  - 1KHF3CAT
+  - 1CATLR4U
+  - 1MCYRCAT
+  - CAT1LCGV
+  - 1ML3CATP
+  - 1MB6ICAT
+  - 1N7MCATF
+  - 1N3YCATC
+  - 1N5CATBG
+  - 1NASCATD
+  - 1OPDWCAT
+  - 1OECATZR
+  - 1P1BKCAT
+  - 1P2JCATX
+  - 1CATOLZV
+  - 1ONXDCAT
+  - 1PCAT65S
+  - 1PGBCATT
+  - CAT1PAYZ
+  - CAT1QIS1
+  - CAT1QNT9
+  - 1QCATTA9
+  - 1R4LCAT6
+  - 1SCATP8R
+  - 1SMCATRW
+  - 1TOCATKA
+  - 1TCATAA4
+  - 1CATTVB3
+  - 1U2CCATJ
+  - 1U7ZCATG
+  - 1CATTNNG
+  - 1UCATDYL
+  - 1TYNCATD
+  - 1V8FACAT
+  - 1CATUNXL
+  - 1CATVT47
+  - 1W56CATX
+  - 1XB3CATI
+  - 1Y7CAT68
+  - 1XYNWCAT
+  - 1YCATK6Z
+  - 1CATYUFY
+  - CAT1YQAU
+  - 21DCCATQ
+  - 2CAT1L92
+  - CAT2223X
+  - CAT22EWR
+  - 22CAT69C
+  - 22M1CATF
+  - 22CATNYS
+  - 24URCATQ
+  - 24LCATJ5
+  - 24R8CATW
+  - 256CATJP
+  - 26ICAT39
+  - CAT28KBI
+  - CAT2A8W9
+  - CAT2A57Y
+  - 28CCATKC
+  - 29CATOCX
+  - 2D8CATGI
+  - 2CATCXBT
+  - 2DECATW3
+  - CAT2DAB4
+  - 2CATDVGC
+  - 2ELCAT4K
+  - 2CATEQHU
+  - 2FLB6CAT
+  - 2FRDZCAT
+  - 2FN2CATR
+  - 2FNCATCW
+  - CAT2FNNT
+  - 2CATGMYA
+  - 2I2EXCAT
+  - 2J8CATI2
+  - 1JGLUCKK
+  - 42TLUCKP
+  - 19LUCKIT
+  - 1P3QLUCK
+  - 3HVLUCKR
+  - LUCK2M14
+  - LUCK2W7V
+  - LUCK38Y9
+  - 163LUCKA
+  - 39LUCKB6
+  - 4JLUCKSC
+  - LUCK2NDC
+  - 3AMYLUCK
+  - 1LLUCKTW
+  - LUCK17JK
+  - LUCK1S3J
+  - 3LLUCK4C
+  - LUCK4U47
+  - LUCK3BVI
+  - LUCK3LTY
+  - 53LUCKEX
+  - 4XLUCKYY
+  - 54TLUCKB
+  - LUCK5BL2
+  - 5ULUCKDY
+  - 4ZWLUCKU
+  - 55LUCKE9
+  - LUCK6FWE
+  - 6MQLUCKI
+  - 6TLUCK2H
+  - LUCK72CL
+  - 5ZQGLUCK
+  - 7LUCK8U4
+  - 6RLUCKJT
+  - 7LUCKBFW
+  - LUCK7U9H
+  - 8LUCKA6I
+  - 8N37LUCK
+  - 86M1LUCK
+  - 9LUCK2D6
+  - 991MLUCK
+  - 8KGLUCKU
+  - LUCK9MLH
+  - LUCKA1R7
+  - ALUCKTFA
+  - AINLUCKI
+  - B1LUCKXE
+  - AWG6LUCK
+  - LUCKAKYM
+  - C8ATLUCK
+  - LUCKC8MT
+  - CLUCK5EF
+  - CLUCKNKY
+  - CVELUCKQ
+  - CLUCKK4C
+  - CL8LUCKM
+  - LUCKDAYQ
+  - ELUCK116
+  - LUCKDUTR
+  - DWLUCK46
+  - DWLLUCK5
+  - EO5LUCKP
+  - LUCKDZI5
+  - E7LLUCKL
+  - EKLUCK4H
+  - LUCKEQJC
+  - FLUCKMCE
+  - LUCKFA2F
+  - LUCKFGRD
+  - GFLUCKHL
+  - FPELUCKA
+  - LUCKFWKU
+  - LUCKGFX3
+  - GTGLUCKT
+  - GLUCKHW5
+  - LUCKG4YU
+  - LUCKGIFP
+  - HGGLUCKJ
+  - HGJ3LUCK
+  - GRPLUCK3
+  - H5LUCKZ4
+  - LUCKGXXM
+  - HCJLUCKR
+  - GSSJLUCK
+  - LUCKH7SP
+  - HRLUCKJ1
+  - LUCKHSAK
+  - HZLUCK9D
+  - IC5LUCK8
+  - ICLUCK5I
+  - IPSLUCKW
+  - IPZHLUCK
+  - JFFQLUCK
+  - JLUCKA5J
+  - LUCKJMKZ
+  - ILUCKKIP
+  - JBVMLUCK
+  - IZSLUCKN
+  - JCPLUCKX
+  - LUCKJVUI
+  - JYFLUCKF
+  - KLUCKTRH
+  - KCALUCK4
+  - KK4KLUCK
+  - LUCKLMEK
+  - LUCKKWTM
+  - LULUCKDL
+  - LUCKL6V1
+  - LWNLUCKY
+  - LUCKLYL7
+  - LUCKM5YF
+  - LSFVLUCK
+  - MIUALUCK
+  - LSLUCKXI
+  - N93BLUCK
+  - MLUCKJJK
+  - NFELUCKD
+  - MVXTLUCK
+  - NA9LUCKF
+  - ME7LUCKS
+  - MLUCKWXQ
+  - MKULUCKA
+  - MLUCKS2E
+  - NBZDLUCK
+  - LUCKNCQD
+  - OLUCKF4P
+  - MZLUCKAW
+  - OLUCKMJS
+  - LUCKOTPP
+  - LUCKP2IS
+  - ODPLUCKV
+  - OLUCKEJI
+  - PH5LUCK2
+  - PNJLUCK4
+  - PILUCKM2
+  - QLUCK29T
+  - QH35LUCK
+  - QCULUCKM
+  - QLUCKCXF
+  - QLUCKQZG
+  - R5VLUCKW
+  - LUCKROH9
+  - R6LUCKGS
+  - S2LBLUCK
+  - LUCKRVLU
+  - QZLUCKN9
+  - R7LUCKIP
+  - RX3FLUCK
+  - RXGPLUCK
+  - SLUCKIPA
+  - LUCKTBC7
+  - SLUCKSOT
+  - LUCKTUI7
+  - U8LUCKD9
+  - LUCKTVC6
+  - UFLUCK76
+  - TJCWLUCK
+  - U3LUCKN2
+  - LUCKUGTK
+  - LUCKTZ2Q
+  - UQLUCKR7
+  - LUCKVAQ4
+  - VOCULUCK
+  - LUCKVOVN
+  - XLUCK97O
+  - WEFLUCKU
+  - LUCKWXIE
+  - X5JDLUCK
+  - WRLUCKQJ
+  - LUCKXOEE
+  - YFLUCKU4
+  - XLUCKVZS
+  - XRVLUCKL
+  - YLUCK62N
+  - YPZLUCK5
+  - WLSLUCKD
+  - LUCKZ3XX
+  - ZNLUCK9W
+  - LUCKZTW3
+  - Z5LUCK93
+  - 111CATQI
+  - ZISLUCK4
+  - 119VICAT
+  - ZSLUCKLJ
+  - 12CATDNT
+  - 1CAT1CMJ
+  - 11YMCAT5
+  - 11HCATMW
+  - 1CAT1YO4
+  - 1CAT1SRO
+  - 11CATOCH
+  - 11ZCATUT
+  - 131Q2CAT
+  - 12VCATZS
+  - 12GCATBU
+  - 12CATBTM
+  - 13CCATTN
+  - 12XF2CAT
+  - 12CLJCAT
+  - CAT13599
+  - 136CATRF
+  - CAT142JV
+  - 13CATNXA
+  - 151SCAT5
+  - 14CATSS3
+  - 15DCATV1
+  - 1CAT59J2
+  - 15VWECAT
+  - 167ICAT2
+  - CAT167WI
+  - 15CATGNW
+  - 15SCAT89
+  - 15CATSEC
+  - 15CATH3V
+  - CAT16AA8
+  - 16QEZCAT
+  - 166CAT9B
+  - 16NWCATD
+  - CAT16U1Y
+  - 17UDBCAT
+  - 17W1FCAT
+  - 182AUCAT
+  - 188ACATU
+  - 18V4CATB
+  - 18CATQ5E
+  - 185CATCT
+  - 18G1CATY
+  - 1CAT7ZQS
+  - 18RCAT73
+  - 18N5CATF
+  - 18CATHWD
+  - 1CAT9D7L
+  - 19R7CAT9
+  - 1ACAT9NQ
+  - 1CAT9HTO
+  - 19I5CAT7
+  - 1B1EOCAT
+  - 1ACATWD9
+  - 1BCATCYX
+  - 1B9CAT5E
+  - 1B9CAT7Q
+  - 1BPLJCAT
+  - 1BQ9QCAT
+  - 1BQMCAT7
+  - 1C8DXCAT
+  - 1BRXRCAT
+  - 1COQCAT4
+  - 1BCATYTY
+  - 1BTCATBO
+  - 1CATDDVL
+  - 1DCATQ83
+  - 1DCCATKP
+  - CAT1DHTL
+  - 1ECAT32Z
+  - 1DCATNVB
+  - CAT1DYD5
+  - CAT1DZ7B
+  - 1EJNFCAT
+  - CAT1EQNB
+  - CAT1EO2N
+  - 1CATFOV6
+  - CAT1FLYY
+  - 1FRUCAT2
+  - CAT1G3JZ
+  - 1GJHPCAT
+  - 1CATGJRF
+  - 1G4CATMD
+  - 1FCATZEB
+  - 1GRCAT6S
+  - 1H72DCAT
+  - CAT1GWEC
+  - 1H1CATXR
+  - 1GXCATWI
+  - 1GTSCATX
+  - 1HCAT3IC
+  - CAT1HHEZ
+  - CAT1H5XF
+  - 1I2G4CAT
+  - 1CATHX3D
+  - 1HCATRRU
+  - 1HCATXZG
+  - 1CATIK8J
+  - 1IKCATGR
+  - 1I5HRCAT
+  - CAT1IVGW
+  - 1IB11CAT
+  - 1IVCATMQ
+  - 1I6CAT6K
+  - CAT1J2DN
+  - 1IHL4CAT
+  - 1IXBCATL
+  - CAT1IXT5
+  - 1CATIXZP
+  - CAT1JUZH
+  - 1J5CATYB
+  - CAT1K7NL
+  - 1CATJY5F
+  - 1KJ7CATX
+  - 1KMGXCAT
+  - 1KMSCATR
+  - 1KNAPCAT
+  - CAT1L3LM
+  - 1L5HTCAT
+  - 1LAV1CAT
+  - CAT1LXIU
+  - 1M8OCCAT
+  - 1M9YCAT9
+  - CAT1N23O
+  - 1MLCATVE
+  - 1MCATHF9
+  - 1NCAT88Y
+  - 1MSUGCAT
+  - 1OCAT136
+  - 1NCATFU9
+  - 1CATNGO8
+  - 1CATNBZ8
+  - CAT1O7SQ
+  - 1CATOE4C
+  - 1OQ8JCAT
+  - 1PEB2CAT
+  - CAT1PVI4
+  - 1PVCATJE
+  - 1PWJKCAT
+  - 1PCATS6M
+  - 1QOZCATU
+  - 1RCATDK5
+  - CAT1R32F
+  - 1QTEQCAT
+  - 1RFEJCAT
+  - 1RCATPXS
+  - CAT1QZMW
+  - 1RB6CATT
+  - 1RLCATSM
+  - 1SDICATD
+  - 1S5CATAJ
+  - 1SKMCATE
+  - 1T7CATZQ
+  - 1SCATMFW
+  - 1SCATT89
+  - 1TEWOCAT
+  - 1TCATA3X
+  - 1SZ1CATG
+  - 1CATTBTK
+  - 1CATTH9J
+  - CAT1TN4P
+  - 1UDCATSP
+  - 1UFY7CAT
+  - 1UCFCATH
+  - 1USCATIC
+  - 1T6SCAT4
+  - 1VCATJGF
+  - 1VV9UCAT
+  - CAT1W3BW
+  - 1WCAT93A
+  - 1VSJ2CAT
+  - 1WER2CAT
+  - 1WCATJYU
+  - 1WOQCCAT
+  - 1WFCATE6
+  - 1VCATTL2
+  - 1WGLECAT
+  - CAT1WRBY
+  - 1WCATHWJ
+  - CAT1WSNM
+  - 1XFAICAT
+  - 1CATX668
+  - 1YACAT7J
+  - 1XZ8CATX
+  - 1YAHCATY
+  - 1Z2VCATC
+  - 1ZJCATCY
+  - 1ZECATKG
+  - CAT1ZAOO
+  - 1CATZGGQ
+  - 212HACAT
+  - 1ZCATMWF
+  - 219NCATL
+  - 2CAT1K7V
+  - CAT21R6H
+  - 21CATHSN
+  - 22CAT9U9
+  - 2CAT2FGO
+  - 2CAT1ZGH
+  - 2CAT2UE4
+  - 2CAT2PU9
+  - 22QRCATH
+  - CAT22I1D
+  - 2CAT3EJW
+  - 238WCAT4
+  - 22YMCAT9
+  - 23CATARW
+  - 2CAT3RCC
+  - 23CATRCM
+  - 247NCATM
+  - 23CATHNW
+  - 2CAT491E
+  - 24G9CATW
+  - 24CATGAB
+  - 2CAT51K6
+  - 25E3ECAT
+  - 253ECAT6
+  - 2CAT4NMZ
+  - 259CATVL
+  - 2CAT4YYJ
+  - 25JHCATV
+  - CAT25F1T
+  - 26CAT9KO
+  - 272CATRU
+  - 26WOCAT4
+  - 27D26CAT
+  - 278CATHJ
+  - 26SXCATP
+  - 27DCATR9
+  - 26CATY43
+  - 27CATQ16
+  - CAT27BSS
+  - CAT27HFG
+  - 28DJCATW
+  - 28DQPCAT
+  - 27Y6RCAT
+  - 29CAT2JV
+  - 29CAT8K6
+  - 29FHCATA
+  - 28ZCAT7P
+  - CAT29KO8
+  - 295CATKZ
+  - 29CATMPN
+  - 2CATA9C3
+  - 2AJ3CATA
+  - 2AAZCATR
+  - 2ACATQZW
+  - CAT2AH9A
+  - CAT2AN3A
+  - 2BDHCATD
+  - 2B8OLCAT
+  - 2ATCAT6T
+  - CAT2BJ8Z
+  - 2CATB8UH
+  - 2ACATOC4
+  - 2BFCATPL
+  - CAT2AZZF
+  - 2BBCATXX
+  - CAT2C2VJ
+  - 2CATBI4I
+  - 2BNTACAT
+  - 2BRCATDP
+  - 2CDCATTM
+  - 2BYCATVG
+  - CAT2CKVE
+  - 2CATD1Z9
+  - 2CWB5CAT
+  - CAT2CRUG
+  - CAT2DJ3X
+  - 2DF2CATU
+  - 2DCATOYN
+  - CAT2CZ8W
+  - CAT2DB3Y
+  - 2CATD6AW
+  - 2CATDLFD
+  - 2DQCATV5
+  - 2DVNCATF
+  - 2E3Z5CAT
+  - CAT2CCLM
+  - 2ECNZCAT
+  - 2EHV9CAT
+  - 2F2YJCAT
+  - CAT2FBAL
+  - 2G7TCATV
+  - 2FWCATPM
+  - 2FRCATZY
+  - 2CATFI1K
+  - 2CATG3V2
+  - 2FCATYK2
+  - 2FU2SCAT
+  - CAT2GBZA
+  - CAT2H2YC
+  - 2CATHQC1
+  - 2H5CATEZ
+  - 2HL8KCAT
+  - CAT2I247
+  - 2CATI81S
+  - 2FCATZWK
+  - CAT2IDM4
+  - 2ICAT97B
+  - 2ICAT9EH
+  - 2IUCATSI
+  - 2ILCCAT4
+  - 2IW18CAT
+  - 2IRCATBC

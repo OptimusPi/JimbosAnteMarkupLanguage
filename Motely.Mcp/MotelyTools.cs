@@ -41,9 +41,9 @@ public static class MotelyTools
     public static CallToolResult SeedSearch(
         [Description("JAML filter text, a filter file path, or a bare name in Filters/ (e.g. \"longCola\").")]
         string filter,
-        [Description("Which seeds to try: replay (default), seeds, keyword, random, sequential.")]
+        [Description("Which seeds to try: replay (default, uses filter's seeds: block), seeds, keyword, random, sequential.")]
         string mode = "replay",
-        [Description("Comma-separated seeds for mode \"seeds\", or a seed file path, e.g. \"A1B2C3D4,E5F6G7H8\".")]
+        [Description("For mode \"seeds\": comma-separated seeds or a seed-file path, e.g. \"A1B2C3D4,E5F6G7H8\" or \"mySeeds.txt\".")]
         string? seeds = null,
         [Description("Seed word for mode \"keyword\", e.g. \"COLA\".")]
         string? keyword = null,
