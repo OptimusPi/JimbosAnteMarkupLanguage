@@ -1,0 +1,36 @@
+name: WhimsyDicetrick
+author: for pi — Perkeo + Showman + NegativeTag + Oops search party
+description: >
+  A community search party on Anaglyph for Oops! All 6s. Must: Perkeo and
+  Showman early, and a Negative Small Blind tag somewhere in antes 2-8.
+  Everything else is scored: each ante where a Negative Small Blind tag and
+  Oops in the shop line up is worth 100, and so is saving a Negative tag to
+  spill it over into the next ante's Oops. Anaglyph's Double Tag after each
+  boss doubles the Negative you skip into.
+deck: Anaglyph
+stake: White
+
+must:
+  - smallBlindTag: NegativeTag
+    antes: [4]
+  - uncommonJoker: OopsAll6s
+    antes: [4]
+    sources: 
+      shopItems: [2,3,4,5]
+should:
+  - uncommonJoker: OopsAll6s
+    antes: [4]
+    sources: 
+      shopItems: [2]
+  - uncommonJoker: OopsAll6s
+    antes: [4]
+    sources: 
+      shopItems: [3]
+  - uncommonJoker: OopsAll6s
+    antes: [4]
+    sources: 
+      shopItems: [4]
+  - uncommonJoker: OopsAll6s
+    antes: [5]
+    sources: 
+      shopItems: [0]
