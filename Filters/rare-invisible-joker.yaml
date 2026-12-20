@@ -1,17 +1,35 @@
 name: Invisible Joker Sell Duplicate
 author: jammy
 description: Invisible Joker rare duplicates a random joker after 4 rounds
-deck: Red
-stake: White
+deck: Ghost
+stake: Black
 must:
-  - rareJoker: InvisibleJoker
+
+  - spectralCard: Ankh
+    sources:
+      shopItems: [0,1,2,3]
     antes:
       - 1
       - 2
-      - 3
-      - 4
+  - spectralCard: Ectoplasm
+    sources:
+      shopItems: [0,1,2,3]
+    antes:
+      - 1
+      - 2
+  - rareJoker: FacelessJoker
+    stickers: [Eternal]
+    antes:
+      - 1
+      - 2
+  - legendaryJoker: Perkeo
+    antes:
+      - 1
+      - 2
 should:
-  - rareJoker: Blueprint
-    score: 50
-  - rareJoker: Baron
-    score: 45
+  - joker: Blueprint
+    antes: [1,2,3]
+  - joker: Brainstorm
+    antes: [1,2,3]
+  - joker: InvisibleJoker
+    antes: [1,2,3]

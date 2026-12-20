@@ -1,0 +1,117 @@
+name: Gemini
+author: for pi — Perkeo + Showman + NegativeTag + Oops search party
+description: >
+  Love u bestie
+deck: Anaglyph
+stake: White
+
+must:
+  - voucher: Telescope
+    ante:
+      - 1
+  - voucher: Observatory
+    ante:
+      - 2
+  - legendaryJoker: Perkeo
+    ante:
+      - 1
+should:
+  - joker: Blueprint
+    ante:
+      - 1
+      - 2
+      - 3
+
+seeds:
+  - 69NEOND6
+  - 1NEONLM4
+  - NEON27GF
+  - 17NEONYR
+  - O1NEONFH
+  - 17MNEON5
+  - E1UDNEON
+  - GKXNEON1
+  - JBCKNEON
+  - UDNEONAB
+  - WB2ENEON
+  - 1QW8NEON
+  - 2NEONRIC
+  - 4NEONLQ5
+  - 4NEONU7V
+  - 2AU9NEON
+  - NEON35R2
+  - NEON2C4A
+  - NEON5ISC
+  - 4QCNEON1
+  - 5SNEONHH
+  - 5UURNEON
+  - 6NEONJYS
+  - 6RNEONEB
+  - 77UFNEON
+  - 7NEONGR7
+  - 7UNEON2Y
+  - 8NEON72L
+  - NEON8CDF
+  - 8WNEONL2
+  - NEON9184
+  - 96NEONO4
+  - 9NEONHC2
+  - A24BNEON
+  - NEONA56K
+  - A8ZNEONC
+  - NEONABWO
+  - NEONCUGS
+  - DYDNEONG
+  - E4NEONT9
+  - EMANEONH
+  - EIZ1NEON
+  - NEONEW7C
+  - NEONF8T4
+  - NEONFO2N
+  - G31INEON
+  - GNEON35Z
+  - HI3NEONJ
+  - ID9ANEON
+  - INEONL2Z
+  - NEONISIC
+  - J6NEON87
+  - NEONKF81
+  - KKENEON6
+  - KNEONVUU
+  - LP6NEONL
+  - LVO4NEON
+  - M4NEONA7
+  - NEONMVFQ
+  - NEONNV7U
+  - ODNEONF2
+  - NEONOU9M
+  - OYNEONXH
+  - NEONPTVY
+  - NEONPVU1
+  - QUENEON1
+  - RNEONZMC
+  - S8OQNEON
+  - SBNEONGS
+  - T67NEONW
+  - TINEONIU
+  - TINEONZO
+  - TNEONKZ4
+  - UIYNEONB
+  - NEONURV6
+  - UNEONXOG
+  - VENEONA9
+  - VSX6NEON
+  - WGFCNEON
+  - WNEONJOY
+  - WJPONEON
+  - WWPNEONT
+  - NEONX4TJ
+  - XXPNEON3
+  - YHNEONKV
+  - YP8BNEON
+  - Z4ONEONQ
+  - ZNRGNEON
+  - HYDRO4ON
+  - A2NARGON
+  - H3V1147W
+  - 21147825

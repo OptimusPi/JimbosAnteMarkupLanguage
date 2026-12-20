@@ -1,3 +1,12 @@
-must:
-  - joker: Blueprint
-    antes: [1]
+name: Pickle
+author: pifreak
+description: Big Pickle :D
+deck: Ghost
+stake: Black
+should:
+  - tarotCard: Any
+    score: -1
+  - rareJoker: Any
+    score: -2
+  - uncommonJoker: Any
+    score: -2
