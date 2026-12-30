@@ -13,7 +13,7 @@
   },
   "dependencies": {
     "jaml-ui": "^9.2.0",
-    "motely-wasm": "^32.0.3",
+    "motely-wasm": "^33.0.0",
     "react": "^19.2.0",
     "react-dom": "^19.2.0"
   },
