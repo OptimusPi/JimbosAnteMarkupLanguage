@@ -10,11 +10,13 @@ must:
     ante: 5
   - uncommonJoker: OopsAll6s
     ante: 5
-    shopItems: [2,3,4,5,6,7,8,9,10,11,12]
+    sources:
+      shopItems: [2,3,4,5,6,7,8,9,10,11,12]
 should:
   - uncommonJoker: OopsAll6s
     ante: 5
-    shopItems: [2,3,4,5,6,7,8,9,10,11,12]
+    sources:
+      shopItems: [2,3,4,5,6,7,8,9,10,11,12]
 
 seeds:
   - 69NEOND6

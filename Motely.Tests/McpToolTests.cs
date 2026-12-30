@@ -79,7 +79,7 @@ public sealed class McpToolTests
             var result = MotelyTools.BestSeed(jaml, path, top: 1);
 
             Assert.True(result.IsError);
-            Assert.Contains("outside the allowed search areas", Text(result));
+            Assert.Contains("outside allowed search areas", Text(result));
         }
         finally
         {

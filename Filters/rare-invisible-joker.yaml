@@ -17,7 +17,7 @@ must:
     antes:
       - 1
       - 2
-  - rareJoker: FacelessJoker
+  - joker: FacelessJoker
     stickers: [Eternal]
     antes:
       - 1

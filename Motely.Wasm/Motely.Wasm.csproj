@@ -11,6 +11,7 @@
          so the hand-written package.json (version, files, scripts) stays. -->
     <BootsharpPackageDirectory>$(MSBuildProjectDirectory)/obj/pkg</BootsharpPackageDirectory>
     <UseSystemResourceKeys>false</UseSystemResourceKeys>
+    <PublishTrimmed>true</PublishTrimmed>
   </PropertyGroup>
 
   <!-- JamlFiles (folder access) uses Bootsharp.FileSystem, on by default.
@@ -22,7 +23,6 @@
 
   <ItemGroup>
     <PackageReference Include="Bootsharp" />
-    <PackageReference Include="Bootsharp.Inject" />
     <PackageReference Include="Microsoft.Extensions.DependencyInjection" />
   </ItemGroup>
 

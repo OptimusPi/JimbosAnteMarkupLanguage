@@ -1,6 +1,6 @@
 // Filter files in a folder the user picks, through Bootsharp.FileSystem (guide: extensions/file-system).
-// An exported interface module (guide: interop-modules); Bootsharp.Inject hands it IFileMounter
-// (guide: dependency-injection). Built with the package by default; -p:MotelyFileSystem=false
+// An exported interface module (guide: interop-modules); Bootsharp's built-in DI hands it
+// IFileMounter (guide: dependency-injection). Built with the package by default; -p:MotelyFileSystem=false
 // builds the same surface with isSupported() false.
 
 using System.Text;
