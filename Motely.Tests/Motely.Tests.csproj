@@ -13,6 +13,8 @@
     <ProjectReference Include="../Motely.CLI/Motely.CLI.csproj" />
     <!-- Referenced by McpToolTests: the tool logic is plain C#, testable without a protocol host. -->
     <ProjectReference Include="../Motely.Mcp/Motely.Mcp.csproj" />
+    <!-- Referenced by PartyTests: local PartyServer + PartySocket worker. -->
+    <ProjectReference Include="../Motely.Party/Motely.Party.csproj" />
   </ItemGroup>
 
   <ItemGroup>

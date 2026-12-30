@@ -18,6 +18,7 @@
   </Folder>
   <Project Path="Motely.CLI/Motely.CLI.csproj" />
   <Project Path="Motely.Mcp/Motely.Mcp.csproj" />
+  <Project Path="Motely.Party/Motely.Party.csproj" />
   <Project Path="Motely.Wasm/Motely.Wasm.csproj" />
   <Project Path="Motely/Motely.csproj" />
   <Project Path="Motely.Tests/Motely.Tests.csproj" />
