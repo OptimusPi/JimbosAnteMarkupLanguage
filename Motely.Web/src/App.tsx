@@ -13,11 +13,11 @@ import {
 import { JimboTabs } from "jaml-ui/ui";
 import { FilterFolder, type OpenedFilter } from "./FilterFolder.js";
 import { buildSeedLabYaml } from "./filterLibrary.js";
-import { SeedPile, type IncomingPile } from "./SeedPile.js";
+import { SeedPile, type IncomingPile } from "./SeedPile.tsx";
 import { useSeedLabWebMCP } from "./webmcp.js";
 
 const FilterLibrary = lazy(() =>
-  import("./FilterLibrary.js").then((m) => ({ default: m.FilterLibrary })),
+  import("./FilterLibrary.tsx").then((m) => ({ default: m.FilterLibrary })),
 );
 const AgentPanel = lazy(() =>
   import("./AgentPanel.js").then((m) => ({ default: m.AgentPanel })),
