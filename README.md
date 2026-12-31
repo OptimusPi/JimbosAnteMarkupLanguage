@@ -7,6 +7,7 @@ Balatro seed search. You write a filter in JAML (YAML-shaped), and a SIMD engine
 | `Motely` | The engine and the JAML filter loader |
 | `Motely.CLI` | The command-line search. The build names it `Motely.CLI`; the examples below call it `motely` |
 | `Motely.Mcp` | A stdio MCP server for bots and agents: `seed_validate`, `seed_search`, `soul_order`, `best_seed`, `analyze_seed` |
+| `Motely.Party` | Distributed Search Party work-share client (`join` outbound over PartySocket to `wss://seedfinder.app`) and local PartyServer (`serve`) |
 | `Motely.Tests` | The test suite |
 | `Motely.Wasm` | Browser build via WebAssembly |
 | `Motely.Web` | The seed lab, a web app on `motely-wasm` and `jaml-ui` |
@@ -134,6 +135,14 @@ Replaying a pile for the best seed is one call:
 ```
 
 The CLI equivalent is `motely --jaml longCola --seeds my46kSeeds.csv --cutoff off --threads 1`, then sort by score; `--out finds.parquet --jamlyze` keeps the Jamlyzer window beside each find.
+
+## Distributed Search Party (`Motely.Party`)
+
+Join a live `seedfinder.app` Search Party room as an outbound work-share client (pulls sequential `64`-batch leases over WebSocket, sweeps locally with `.NET 11` SIMD, and submits only ties/beats against the server-governed `bestScore`):
+
+```sh
+dotnet run --project Motely.Party -c Release -- join --server https://seedfinder.app --room triforce --threads 14
+```
 
 ## Build and test
 
