@@ -33,6 +33,19 @@ public sealed class PartySocketWorker
     private CancellationTokenSource? _activeSweepCts;
     private string _workerId = "";
     private bool _pushedInitialJaml;
+    private int _minAcceptedScore = int.MinValue;
+
+    private void RaiseBestScore(int candidate)
+    {
+        while (true)
+        {
+            int cur = Volatile.Read(ref _minAcceptedScore);
+            if (candidate <= cur)
+                return;
+            if (Interlocked.CompareExchange(ref _minAcceptedScore, candidate, cur) == cur)
+                return;
+        }
+    }
 
     public PartySocketWorker(PartyWorkerOptions options)
     {
@@ -171,9 +184,16 @@ public sealed class PartySocketWorker
                 if (!_options.Quiet)
                     Console.Error.WriteLine($"motely-party: sweeping batches {fromBatch}..{toBatch} ({_options.Threads} thread(s))");
 
+                var leaseSw = System.Diagnostics.Stopwatch.StartNew();
+                int leaseFinds = 0;
                 long searched = await RunLeaseSweepAsync(
                     (seed, score) =>
                     {
+                        int minScore = Volatile.Read(ref _minAcceptedScore);
+                        if (score < minScore)
+                            return;
+                        RaiseBestScore(score);
+                        Interlocked.Increment(ref leaseFinds);
                         Console.WriteLine($"{seed},{score}");
                         QueueSendAsync(new { type = "find", seed, score, workerId = _workerId }, waitAck: false);
                     },
@@ -182,7 +202,17 @@ public sealed class PartySocketWorker
                     toBatch,
                     sessionCts.Token
                 );
+                leaseSw.Stop();
                 completedLeases++;
+
+                if (!_options.Quiet)
+                {
+                    var secs = Math.Max(0.001, leaseSw.Elapsed.TotalSeconds);
+                    var rate = searched / secs;
+                    Console.Error.WriteLine(
+                        $"motely-party: lease #{completedLeases} done — {searched:N0} seeds in {secs:F2}s ({rate / 1_000_000.0:F2}M seeds/s), {leaseFinds} find(s)"
+                    );
+                }
 
                 // Waits until every preceding queued find has been transmitted before lease_done.
                 await QueueSendAsync(new
@@ -408,6 +438,9 @@ public sealed class PartySocketWorker
                                     || !string.Equals(_currentState.Deck, msg.State.Deck, StringComparison.Ordinal)
                                     || !string.Equals(_currentState.Stake, msg.State.Stake, StringComparison.Ordinal));
                             _currentState = msg.State;
+                            int? serverBest = msg.State.BestScore
+                                ?? (msg.State.Finds.Count > 0 ? msg.State.Finds.Max(f => f.Score) : null);
+                            Volatile.Write(ref _minAcceptedScore, serverBest ?? int.MinValue);
                             cancel = changed ? _activeSweepCts : null;
                         }
                         initialStateTcs.TrySetResult(msg.State);
@@ -419,8 +452,10 @@ public sealed class PartySocketWorker
                         leaseWriter.TryWrite(new PartyLease { From = msg.From, To = msg.To });
                         break;
 
-                    case "find" when msg.Find is not null && !_options.Quiet:
-                        Console.Error.WriteLine($"[find] {msg.Find.Seed} score={msg.Find.Score} by={msg.Find.By}");
+                    case "find" when msg.Find is not null:
+                        RaiseBestScore(msg.BestScore ?? msg.Find.Score);
+                        if (!_options.Quiet && msg.Find.Score >= Volatile.Read(ref _minAcceptedScore))
+                            Console.Error.WriteLine($"[find] {msg.Find.Seed} score={msg.Find.Score} by={msg.Find.By}");
                         break;
 
                     case "chat" when msg.Line is not null && !_options.Quiet:

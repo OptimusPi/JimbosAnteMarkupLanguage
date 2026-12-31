@@ -8,7 +8,7 @@ public static partial class PartyProtocol
 {
     public const int MaxFinds = 500;
     public const int MaxChat = 60;
-    public const long DefaultBatchesPerLease = 8;
+    public const long DefaultBatchesPerLease = 64;
     public const int DefaultLeaseSeconds = 45;
     public const string DefaultParty = "search-party";
     public const string DefaultRoom = "main";
@@ -132,6 +132,7 @@ public sealed class PartyState
     public List<PartyMember> Members { get; set; } = [];
     public List<PartyChatLine> Chat { get; set; } = [];
     public long TotalSearched { get; set; }
+    public int? BestScore { get; set; }
 }
 
 public sealed class PartyLease
@@ -167,6 +168,7 @@ public sealed class ServerEnvelope
     public string? From { get; set; }
     public string? To { get; set; }
     public PartyFind? Find { get; set; }
+    public int? BestScore { get; set; }
     public PartyChatLine? Line { get; set; }
     public List<PartyMember>? Members { get; set; }
     public long? TotalSearched { get; set; }
