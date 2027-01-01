@@ -63,8 +63,9 @@ public sealed class S8P3CommonUncommonBranchTests
                 stickers: [Rental, Perishable]
             """
         );
-        Assert.Equal(4L, matching);
-        Assert.Equal(["111", "R", "UNITTEST", "VV"], matched);
+        // "111" offers only a Glass Joker that way, which the game never makes Perishable.
+        Assert.Equal(3L, matching);
+        Assert.Equal(["R", "UNITTEST", "VV"], matched);
     }
 
     [Fact]

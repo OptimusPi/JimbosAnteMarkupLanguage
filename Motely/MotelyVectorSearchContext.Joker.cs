@@ -460,6 +460,8 @@ unsafe partial struct MotelyVectorSearchContext
                 Vector512.GreaterThan(stickerPoll, Vector512.Create(0.4))
                 & Vector512.LessThanOrEqual(stickerPoll, Vector512.Create(0.7))
             );
+        foreach (var type in MotelySingleSearchContext.NeverPerishable)
+            perishableMask &= ~VectorEnum256.Equals(item.Type, type);
         item = item.WithPerishable(perishableMask);
 
         if (Stake < MotelyStake.Gold)

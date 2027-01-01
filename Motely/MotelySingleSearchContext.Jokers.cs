@@ -541,6 +541,18 @@ public unsafe partial class MotelySingleSearchContext
             && joker != MotelyItemType.TurtleBean;
     }
 
+    /// <summary>The jokers the game marks <c>perishable_compat = false</c>: they grow as the run
+    /// goes, so the sticker is never put on them.</summary>
+    internal static readonly MotelyItemType[] NeverPerishable =
+    [
+        MotelyItemType.CeremonialDagger, MotelyItemType.RideTheBus, MotelyItemType.Runner,
+        MotelyItemType.Constellation, MotelyItemType.GreenJoker, MotelyItemType.RedCard,
+        MotelyItemType.Madness, MotelyItemType.SquareJoker, MotelyItemType.Vampire,
+        MotelyItemType.Hologram, MotelyItemType.Rocket, MotelyItemType.Obelisk,
+        MotelyItemType.LuckyCat, MotelyItemType.FlashCard, MotelyItemType.SpareTrousers,
+        MotelyItemType.Castle, MotelyItemType.GlassJoker, MotelyItemType.WeeJoker,
+    ];
+
     private MotelyItem ApplyNextStickers(
         MotelyItem item,
         ref MotelySinglePrngStream eternalPerishableStream,
@@ -562,7 +574,8 @@ public unsafe partial class MotelySingleSearchContext
         // Only apply Perishable if not already Eternal
         if (!item.IsEternal)
         {
-            item = item.WithPerishable(stickerPoll > 0.4 && stickerPoll <= 0.7);
+            item = item.WithPerishable(
+                stickerPoll > 0.4 && stickerPoll <= 0.7 && !NeverPerishable.Contains(item.Type));
         }
 
         if (Stake < MotelyStake.Gold)
